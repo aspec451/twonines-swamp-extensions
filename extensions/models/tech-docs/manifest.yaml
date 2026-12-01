@@ -1,0 +1,37 @@
+manifestVersion: 1
+name: "@twonines/tech-docs"
+version: "2026.12.01.2"
+description: |
+  Search an internal tech docs knowledge base through its MCP endpoint.
+  Each method prints compact lines (score, source URL, excerpt) and stores the
+  full result as data. Query results are capped at 20.
+
+  Auth is OAuth (PKCE). `login` discovers the authorization server from the
+  endpoint's metadata, then stores vault-backed tokens that refresh
+  automatically.
+
+  ## Quick Start
+
+  ```bash
+  swamp extension pull @twonines/tech-docs
+  swamp behavior create @twonines/tech-docs tech-docs \
+    --global-arg url=https://mcp.example.com/knowledgebase
+  swamp behavior run tech-docs login
+  swamp behavior run tech-docs listKnowledgeBases
+  ```
+license: MIT
+repository: "https://github.com/twonines/swamp-extensions"
+visibility: private
+paths:
+  base: manifest
+models:
+  - mod.ts
+skills:
+  - tech-docs
+additionalFiles:
+  - README.md
+  - LICENSE.md
+labels:
+  - tech-docs
+  - knowledge-base
+  - mcp
