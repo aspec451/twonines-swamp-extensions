@@ -1,0 +1,37 @@
+manifestVersion: 1
+name: "@twonines/outlook-shared-mailbox"
+version: "2026.12.10.1"
+description: >
+  Find and file mail in an Exchange Online shared mailbox via the Microsoft
+  Graph API — walk its folder tree, search it, and move messages to a folder
+  given by path rather than by opaque id. Authenticates as an Entra public
+  client through the device code flow with delegated Mail.ReadWrite.Shared,
+  so there is no client secret and every call runs as the signed-in user,
+  who must already hold Full Access to the mailbox. Methods: bootstrap,
+  list_folders, find_messages, move_messages. move_messages is a fan-out,
+  dry-run by default, capped in size, and leaves the mailbox's own Sent
+  Items, Drafts, Deleted Items and Outbox copies alone.
+license: "MIT AND Apache-2.0"
+repository: "https://github.com/twonines/swamp-extensions"
+paths:
+  base: manifest
+models:
+  - mod.ts
+workflows: []
+vaults: []
+drivers: []
+datastores: []
+reports: []
+additionalFiles:
+  - README.md
+  - LICENSE.md
+labels:
+  - microsoft
+  - microsoft365
+  - outlook
+  - exchange
+  - email
+  - shared-mailbox
+  - graph-api
+  - device-code
+dependencies: []
